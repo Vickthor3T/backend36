@@ -5,12 +5,18 @@ import authRoutes from "./routes/auth.route.js";
 
 const app = express();
 const PORT = 3000;
-app.use(cors());
+app.use(
+  cors({
+    origin: "https://cohorte36.mooo.com",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    credentials: true,
+  }),
+);
 app.use(express.json());
 
 connectDB();
 
-app.use("/api/auth", authRoutes); //todo lo relacionado con login
+app.use("/api/auth", authRoutes);
 
 app.get("/", (req, res) => {
   res.send("EL SERVIDOR ESTA FUNCIONANDO");
