@@ -16,7 +16,7 @@ app.use(express.json());
 
 connectDB();
 
-app.use("/api/auth", authRoutes);
+app.use("/api/auth", authRoutes); //todo lo relacionado con login
 
 app.get("/", (req, res) => {
   res.send("EL SERVIDOR ESTA FUNCIONANDO");
